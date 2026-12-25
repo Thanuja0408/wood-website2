@@ -286,46 +286,48 @@
   </header>
 
   <!-- ================= 1. HOME ================= -->
-  <section id="home" class="relative overflow-hidden pt-16 pb-16 lg:pt-28 lg:pb-24 min-h-[78vh] flex flex-col justify-between bg-[#DFD3C3]">
-    <!-- Full-Bleed Background Image (Reference Theme) -->
+  <section id="home" class="relative overflow-hidden pt-10 pb-12 sm:pt-16 sm:pb-16 lg:pt-28 lg:pb-24 min-h-[65vh] sm:min-h-[78vh] flex flex-col justify-between bg-[#F5F3EF]">
+    <!-- Full-Bleed Background Image (Responsive on Mobile & Desktop) -->
     <img id="heroMainImg" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=80" 
          alt="Custom Solid Wood Door and Entryway" 
-         class="absolute inset-0 w-full h-full object-cover object-center z-0">
+         class="absolute inset-x-0 top-0 w-full h-[460px] sm:h-full object-cover object-[center_35%] sm:object-center z-0">
+    <!-- Mobile bottom fade into page canvas so hero image never stretches/crops awkwardly on narrow screens -->
+    <div class="sm:hidden absolute inset-x-0 top-[340px] h-[125px] bg-gradient-to-b from-transparent to-[#F5F3EF] z-0 pointer-events-none"></div>
     <!-- Ambient Floating Particles Canvas in Background -->
     <canvas id="heroParticlesCanvas" class="absolute inset-0 pointer-events-none z-0 opacity-25"></canvas>
     
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full space-y-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full space-y-8 sm:space-y-14">
       <!-- Centered Editorial Hero Header (Reference Theme) -->
-      <div class="max-w-3xl mx-auto text-center space-y-6 reveal-init pt-4">
+      <div class="max-w-3xl mx-auto text-center space-y-4 sm:space-y-6 reveal-init pt-2 sm:pt-4">
         <div class="theme-pill">
           <i class="fa-solid fa-hammer text-amberwood text-[10px]"></i> Master Woodcraft &amp; Architectural Carpentry
         </div>
         
-        <h1 id="heroHeadline" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-wood-950 leading-[1.12] tracking-tight">
+        <h1 id="heroHeadline" class="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium text-wood-950 leading-[1.12] tracking-tight">
           Custom Solid Wood Doors, Windows &amp; Furniture.
-          <span class="block italic font-normal text-wood-700 mt-2">Crafted to your exact measurements.</span>
+          <span class="block italic font-normal text-wood-700 mt-1.5 sm:mt-2">Crafted to your exact measurements.</span>
         </h1>
 
-        <p id="heroSubtitle" class="text-sm sm:text-base text-wood-700 max-w-2xl mx-auto leading-relaxed font-normal">
+        <p id="heroSubtitle" class="text-xs sm:text-base text-wood-700 max-w-2xl mx-auto leading-relaxed font-normal">
           Choose from our curated door, window, frame, bed, and furniture designs. We precision-craft each piece to your measurements using vacuum kiln-seasoned hardwoods like Ceylon Teak, Nadun, Jak, and Mahogany.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-          <a href="#request-quotation" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-wood-900 hover:bg-wood-950 text-wood-50 font-medium text-sm shadow-lg shadow-wood-900/15 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-2.5">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 sm:pt-2">
+          <a href="#request-quotation" class="w-full sm:w-auto px-7 sm:px-8 py-3 sm:py-3.5 rounded-full bg-wood-900 hover:bg-wood-950 text-wood-50 font-medium text-xs sm:text-sm shadow-lg shadow-wood-900/15 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-2.5">
             <span>Request a Quotation</span>
             <i class="fa-solid fa-arrow-right text-xs text-wood-300"></i>
           </a>
-          <a href="#designs" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/95 hover:bg-white text-wood-900 border border-wood-200 font-medium text-sm shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2">
+          <a href="#designs" class="w-full sm:w-auto px-7 py-3 sm:py-3.5 rounded-full bg-white/95 hover:bg-white text-wood-900 border border-wood-200 font-medium text-xs sm:text-sm shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2">
             <i class="fa-solid fa-images text-wood-500 text-xs"></i>
             <span>Explore Designs</span>
           </a>
         </div>
       </div>
 
-      <!-- Minimalist Bento Guarantees -->
-      <div class="space-y-4 reveal-init pt-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white/90 backdrop-blur-md p-4 rounded-2xl border border-wood-200/80 shadow-[0_8px_30px_rgba(35,27,20,0.04)] flex items-center gap-3.5 tilt-card">
+      <!-- Minimalist Bento Guarantees (2x2 compact on mobile, 4-col on desktop) -->
+      <div class="space-y-4 reveal-init pt-2 sm:pt-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="bg-white/90 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-wood-200/80 shadow-[0_8px_30px_rgba(35,27,20,0.04)] flex items-center gap-2.5 sm:gap-3.5 tilt-card">
             <div class="w-10 h-10 rounded-xl bg-wood-100 text-emerald-700 flex items-center justify-center font-bold text-base shrink-0">
               <i class="fa-solid fa-check"></i>
             </div>

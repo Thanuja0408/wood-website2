@@ -449,8 +449,8 @@ function setCmsSyncStatus(mode, text) {
   if (dot) {
     dot.className = 'w-2.5 h-2.5 rounded-full ' + (
       mode === 'live' ? 'bg-emerald-500' :
-      mode === 'static' ? 'bg-sky-500' :
-      'bg-amber-500'
+        mode === 'static' ? 'bg-sky-500' :
+          'bg-amber-500'
     );
   }
   if (label) label.innerText = text;
@@ -594,8 +594,12 @@ function downloadSiteDataJson() {
   URL.revokeObjectURL(url);
 }
 
+function revealSiteContent() {
+  document.documentElement.classList.remove('cms-loading');
+}
+
 // ================= DOM INITIALIZATION =================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   setupLanguage();
   applySiteSettings();
   renderMaterials();
@@ -605,8 +609,14 @@ document.addEventListener('DOMContentLoaded', () => {
   updateQuotationSummary();
   initAdminAccessControl();
   checkAdminAuth();
-  loadPublishedSiteData();
-  
+
+  // Wait for published site-data.json / backend data before revealing page to prevent flash of old details
+  try {
+    await loadPublishedSiteData();
+  } finally {
+    revealSiteContent();
+  }
+
   // Smooth Animations & Interactions
   initHeroParticlesCanvas();
   initTiltCard3DEffect();
